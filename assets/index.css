@@ -1,7 +1,7 @@
 /* phone layout for this page */
 @media (max-width:800px){
 .h1{font-size:18vw!important;line-height:.9!important;padding:38px 16px 0!important}.h1 br{display:none}
-.print{width:102vw!important;max-width:none;margin:26px 0 0 -1vw!important}
+.print{width:106vw!important;max-width:none;margin:26px 0 0 -3vw!important}
 .para{padding:46px 24px 84px!important}.sp1{width:215%!important;right:-50%!important}
 #care{padding:44px 0 60px!important;display:grid}
 .sheet,.caps{display:contents!important}

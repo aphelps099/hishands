@@ -3,8 +3,10 @@
   const root = document.documentElement;
   if (!root.classList.contains('motion')) return;
 
+  const quick = root.classList.contains('quick');   // headline there from the first frame, shorter reveals
+
   /* ---------- type ---------- */
-  const LINES = 'h1, h2, .psalm .verse, .para p, .mis, .sub';
+  const LINES = (quick ? '' : 'h1, ') + 'h2, .psalm .verse, .para p, .mis, .sub';
   const SOFT = 'h3, .txt p, .cols p, .cols blockquote, .caps p, .caps a, .txt > a, .eye, .end a, .star, .hs';
 
   // Wrap each word, see where the browser broke the lines, rebuild as lines.
@@ -75,10 +77,10 @@
         io.unobserve(e.target);
         if (gone) e.target.classList.add('in'); else act.get(e.target)();
       }
-    }, { rootMargin: '0px 0px -9% 0px' });
+    }, { rootMargin: quick ? '0px' : '0px 0px -9% 0px' });
     act.forEach((_, e) => io.observe(e));
   }
-  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(start);
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, quick ? 300 : 1500))]).then(start);
 
   /* ---------- water ---------- */
   const img = document.querySelector('img.print[data-water]');
@@ -88,18 +90,18 @@ in vec2 p; out vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Positio
   const FS = `#version 300 es
 precision highp float;
 in vec2 uv; out vec4 o; uniform sampler2D art, water; uniform float t, amp;
-const float HZ = .456;
+const float HZ = .477;
 void main(){
   float m = texture(water, uv).r;
   if (m < .004) { o = texture(art, uv); return; }
   float d = clamp((uv.y-HZ)/(1.-HZ), 0., 1.);          // 0 far shore, 1 at our feet
-  float x = uv.x*2.007, y = uv.y, k = mix(1.9, 1., d);  // ripples tighten with distance
+  float x = uv.x*1.928, y = uv.y, k = mix(1.9, 1., d);  // ripples tighten with distance
   float bend = sin(y*13.*k + t*.31)*.9 + sin(x*2.3 - t*.23)*.8;
   float a = sin(x*7.5*k - t*.62 + bend);
   float b = sin(x*13.*k + y*38.*k - t*.86 + bend*.6);
   float c = sin(y*62.*k - t*1.05 + sin(x*4.1 + t*.27)*1.4);
   vec2 q = vec2(c*.62 + a*.38, a*.68 + b*.32);
-  q *= vec2(.0040, .0068) * mix(.30, 1., d) * m * amp;
+  q *= vec2(.0045, .0076) * mix(.30, 1., d) * m * amp;
   vec4 s = texture(art, uv + q);
   s *= 1. + (a*.6 + c*.4) * .055 * m;                    // pigment thins and pools as it passes
   o = clamp(s, 0., 1.); o.rgb = min(o.rgb, vec3(o.a));

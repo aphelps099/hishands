@@ -24,4 +24,10 @@
 .motion .print.held { animation: none }
 @keyframes settle { from { opacity: 0 } }
 
+/* quick: nothing on the first screen waits */
+.motion.quick :is(h1, .print) { opacity: 1 !important; animation: none }
+.quick .ln > span { animation-duration: .85s; animation-delay: calc(var(--i) * .06s) }
+.motion.quick .soft { transform: translate3d(0, 10px, 0) }
+.motion.quick .soft.in { transform: none; transition-duration: .6s, .7s; transition-delay: calc(var(--d, 0s) * .5) }
+
 @media print { .motion *, .motion .soft { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important } }
