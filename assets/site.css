@@ -10,9 +10,9 @@ a:focus-visible{outline:3px solid #dd7a22;outline-offset:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .g-cream{background:#f6efe2 url('img/stock-cream.webp') 0 0/750px}
 .g-sky{background:#bccfd8 url('img/stock-sky.webp') 0 0/750px}
-.g-blush{background:#f2c9b5 url('img/stock-blush.webp') 0 0/750px}
+.g-wheat{background:#ead9b3 url('img/stock-wheat.webp') 0 0/750px}
 .g-navy{background:#1b2942 url('img/stock-navy.webp') 0 0/750px}
-.g-card{background:#cda06c url('img/kraft.webp') center bottom/cover}
+.g-card{background:#cda06c url('img/kraft-card.webp') center bottom/cover}
 .a{animation:boil .64s steps(1) infinite}.b{opacity:0;animation:boil .64s -.32s steps(1) infinite}
 @keyframes boil{0%{opacity:1}50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.a,.b{animation:none}}

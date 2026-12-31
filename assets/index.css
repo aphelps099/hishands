@@ -14,8 +14,8 @@
 #care .sheet img{width:calc(100% - 60px)!important;margin:0 auto;position:relative}
 .caps>div{padding:0 0 0 38px!important;margin:20px 0 48px;position:relative}.caps p{margin-top:8px!important}
 .s-body{order:1}.c-body{order:2}.s-mind{order:3}.c-mind{order:4}.s-spirit{order:5}.c-spirit{order:6;margin-bottom:0!important}
-.psalm{height:auto!important;min-height:0!important;padding:74px 14px 62vw!important}.psalm br{display:none}.psalm blockquote{text-wrap:balance}.psalm footer{margin-top:18px!important}
-.scene{width:236%!important;max-width:none;left:-68%!important}
+.psalm{height:117vw!important;padding:29.6vw 0 0!important}.psalm blockquote{font-size:9.1vw!important}.psalm footer{margin-top:18px!important}
+.scene{width:165%!important;max-width:none;left:-32.5%!important}
 .eye{margin:12px 0 26px!important;order:0;width:100%}#care .star{order:0;margin:0 auto}
 
 }
