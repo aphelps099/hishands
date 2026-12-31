@@ -3,10 +3,8 @@
   const root = document.documentElement;
   if (!root.classList.contains('motion')) return;
 
-  const quick = root.classList.contains('quick');   // headline there from the first frame, shorter reveals
-
   /* ---------- type ---------- */
-  const LINES = (quick ? '' : 'h1, ') + 'h2, .psalm .verse, .para p, .mis, .sub';
+  const LINES = 'h1, h2, .psalm .verse, .para p, .mis, .sub';
   const SOFT = 'h3, .txt p, .cols p, .cols blockquote, .caps p, .caps a, .txt > a, .eye, .end a, .star, .hs';
 
   // Wrap each word, see where the browser broke the lines, rebuild as lines.
@@ -77,10 +75,10 @@
         io.unobserve(e.target);
         if (gone) e.target.classList.add('in'); else act.get(e.target)();
       }
-    }, { rootMargin: quick ? '0px' : '0px 0px -9% 0px' });
+    }, { rootMargin: '0px 0px -5% 0px' });
     act.forEach((_, e) => io.observe(e));
   }
-  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, quick ? 300 : 1500))]).then(start);
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]).then(start);
 
   /* ---------- water ---------- */
   const img = document.querySelector('img.print[data-water]');
@@ -89,13 +87,12 @@
 in vec2 p; out vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }`;
   const FS = `#version 300 es
 precision highp float;
-in vec2 uv; out vec4 o; uniform sampler2D art, water; uniform float t, amp;
-const float HZ = .477;
+in vec2 uv; out vec4 o; uniform sampler2D art, water; uniform float t, amp, HZ, R;
 void main(){
   float m = texture(water, uv).r;
   if (m < .004) { o = texture(art, uv); return; }
   float d = clamp((uv.y-HZ)/(1.-HZ), 0., 1.);          // 0 far shore, 1 at our feet
-  float x = uv.x*1.928, y = uv.y, k = mix(1.9, 1., d);  // ripples tighten with distance
+  float x = uv.x*R, y = uv.y, k = mix(1.9, 1., d);  // ripples tighten with distance
   float bend = sin(y*13.*k + t*.31)*.9 + sin(x*2.3 - t*.23)*.8;
   float a = sin(x*7.5*k - t*.62 + bend);
   float b = sin(x*13.*k + y*38.*k - t*.86 + bend*.6);
@@ -108,7 +105,8 @@ void main(){
 }`;
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
-  Promise.all([load(img.currentSrc || img.src), load(img.dataset.water)]).then(([art, mask]) => {
+  const phone = matchMedia('(max-width: 800px)'), small = phone.matches, d = img.dataset;
+  Promise.all([load(img.currentSrc || img.src), load(small ? d.waterPhone : d.water)]).then(([art, mask]) => {
     const cv = document.createElement('canvas');
     const gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
     if (!gl) return;
@@ -125,8 +123,9 @@ void main(){
       gl.uniform1i(gl.getUniformLocation(pr, i ? 'water' : 'art'), i);
     });
     const ut = gl.getUniformLocation(pr, 't'), ua = gl.getUniformLocation(pr, 'amp'), ratio = art.naturalHeight / art.naturalWidth;
-    cv.width = 2400; cv.height = Math.round(2400 * ratio);
-    cv.className = img.className; cv.style.cssText = img.style.cssText; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', img.alt);
+    gl.uniform1f(gl.getUniformLocation(pr, 'HZ'), small ? d.hzPhone : d.hz); gl.uniform1f(gl.getUniformLocation(pr, 'R'), 1 / ratio);
+    cv.width = 1200; cv.height = Math.round(1200 * ratio);
+    cv.className = img.className; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', img.alt);
     const fit = () => {
       const w = Math.min(2400, Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2)));
       if (w && w !== cv.width) { cv.width = w; cv.height = Math.round(w * ratio); }
@@ -146,7 +145,8 @@ void main(){
       new ResizeObserver(() => { fit(); draw(); }).observe(cv);
       new IntersectionObserver(e => { seen = e[0].isIntersecting; run(); }).observe(cv);
       document.addEventListener('visibilitychange', run);
-      cv.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); raf = 0; seen = false; cv.remove(); img.classList.add('held'); img.style.display = 'block'; });
+      cv.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); raf = 0; seen = false; cv.remove(); img.classList.add('held'); img.style.display = ''; });
+      phone.addEventListener('change', () => { cancelAnimationFrame(raf); raf = 0; seen = false; cv.remove(); img.classList.add('held'); img.style.display = ''; }, { once: true });
       run();
     };
     // let the print finish settling before the current starts

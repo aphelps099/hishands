@@ -1,6 +1,6 @@
 /* phone layout for this page */
 @media (max-width:800px){
-.h1{font-size:16.6vw!important;line-height:.92!important;padding:38px 12px 0!important}.h1 br{display:none}
+
 .sub{margin-top:16px!important}
 .print{width:102vw!important;max-width:none;margin:26px 0 40px -1vw!important}
 .care{padding:48px 20px 52px!important}
@@ -14,3 +14,5 @@
 .dv{width:62vw!important;margin-bottom:36px!important}.gifts .star{margin-bottom:16px!important}
 .hs{margin-bottom:22px!important}.mis{margin-top:30px!important;padding:0 22px 56px!important}.vis{padding:50px 20px 0!important}.vis .row{flex-direction:column-reverse!important;gap:14px!important}.vis .stand{width:86%!important;margin:0 auto}.vis .txt{padding:0!important}.vis .txt p{margin-top:18px!important}.vis .mo{top:auto!important;bottom:-90px}.bel{padding:54px 20px 60px!important}.bel .cols{gap:52px!important;margin-top:36px!important}.bel h3{margin-top:18px!important}.bel .cols p{margin-top:12px!important}.bel blockquote{margin-top:20px!important}
 }
+.in-page{padding:4.6vw clamp(20px,3.4vw,60px) 0}
+@media (max-width:800px){.in-page{padding:34px 16px 0;font-size:min(14.6vw,96px)}}

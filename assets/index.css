@@ -1,15 +1,27 @@
+/* homepage */
+.hero{position:relative;aspect-ratio:2200/1524}
+.hero .print{position:absolute;z-index:0;left:0;top:0;display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.hero .h1{position:relative;z-index:1;padding:4vw 20px 0}
+.para{padding:5.6vw clamp(20px,3.4vw,60px) 8.4vw}.para p{margin:0 auto;max-width:31em;text-align:center;text-wrap:balance;font-weight:300;font-size:clamp(23px,2.05vw,40px);line-height:1.38;letter-spacing:-.02em}
+#care .brush{margin-top:4.6vw}
 /* phone layout for this page */
 @media (max-width:800px){
-.h1{font-size:18vw!important;line-height:.9!important;padding:38px 16px 0!important}.h1 br{display:none}
-.print{width:106vw!important;max-width:none;margin:26px 0 0 -3vw!important}
-.para{padding:46px 24px 84px!important}.sp1{width:215%!important;right:-50%!important}
-#care{padding:44px 0 60px!important;display:grid}
+
+
+
+#care{padding:44px 0 26px!important;display:grid}
 .sheet,.caps{display:contents!important}
 #care .sheet img{width:calc(100% - 60px)!important;margin:0 auto;position:relative}
 .caps>div{padding:0 0 0 38px!important;margin:20px 0 48px;position:relative}.caps p{margin-top:8px!important}
 .s-body{order:1}.c-body{order:2}.s-mind{order:3}.c-mind{order:4}.s-spirit{order:5}.c-spirit{order:6;margin-bottom:0!important}
 .psalm{height:auto!important;min-height:0!important;padding:74px 14px 62vw!important}.psalm br{display:none}.psalm blockquote{text-wrap:balance}.psalm footer{margin-top:18px!important}
 .scene{width:236%!important;max-width:none;left:-68%!important}
-.dv{width:62vw!important}.eye{margin:12px 0 26px!important;order:0;width:100%}#care .star{order:0;margin:0 auto}
+.eye{margin:12px 0 26px!important;order:0;width:100%}#care .star{order:0;margin:0 auto}
 
 }
+@media (max-width:800px){
+.hero .h1{padding:22px 16px 0;font-size:min(14.6vw,96px);line-height:1}
+.hero{aspect-ratio:1170/2120}.hero .print{top:auto;bottom:0}
+.para{padding:44px 24px 60px}#care .brush{order:7;margin-top:52px}
+}
+@media (min-width:801px) and (max-width:1100px){.hero .h1{padding-top:.6vw;font-size:6.3vw}}
