@@ -27,3 +27,7 @@ The Give buttons go to the ministry's Zeffy form. The "Ask" links open an email.
 Preview for review. Each page carries a `noindex` tag and `robots.txt` blocks search engines. Remove both at launch.
 
 Typefaces are commercial and licensed separately. They are not covered by any open license in this repo.
+
+## Brand aesthetic
+
+Handmade folk-art / editorial. Warm, calm and faith-centered. Speckled cream + navy ink; dusty blue, ochre and orange. Woodcut lines + watercolor; sun, water, leaves and stamps. Collaged monochrome portraits. Modern sans + bookish serif.
