@@ -13,6 +13,9 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/index.css">
+<link rel="stylesheet" href="assets/motion.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion')</script>
+<script defer src="assets/motion.js" onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
 <a class="skip" href="#care">Skip to content</a>
@@ -23,7 +26,7 @@
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(18px, 2.6vw, 48px); font-weight: 600; font-size: clamp(19px, 1.35vw, 24px)"><a href="our-story.html" style="text-decoration: none; padding: 10px 0">Our story</a><a href="care.html" style="text-decoration: none; padding: 10px 0">Care</a><a href="#visit" style="text-decoration: none; padding: 10px 0">Contact</a><a href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener" style="background: #1d2b45; color: #fbf3e4; text-decoration: none; font-weight: 600; line-height: 1.2; padding: 12px 22px">Give</a></nav>
 </header>
 <h1 class="h1" style="margin: 0; padding: 5.2vw clamp(20px, 3.4vw, 60px) 0; text-align: center; font-family: Quadrant, Georgia, serif; font-weight: 400; font-size: 8.2vw; line-height: 0.92; letter-spacing: -0.062em; word-spacing: 0.05em">Healing for the <br>whole person</h1>
-<img fetchpriority="high" width="2400" height="1196" class="print" src="assets/img/river.webp" alt="Woodcut and watercolor print of a calm river at first light, with granite boulders, low hills and an orange sun, its edges left unfinished" style="display: block; width: 88vw; height: auto; margin: 2.6vw auto 0; mix-blend-mode: multiply">
+<img fetchpriority="high" width="2400" height="1196" class="print" src="assets/img/river.webp" data-water="assets/img/river-water.png" alt="Woodcut and watercolor print of a calm river at first light, with granite boulders, low hills and an orange sun, its edges left unfinished" style="display: block; width: 88vw; height: auto; margin: 2.6vw auto 0; mix-blend-mode: multiply">
 </section>
 <section class="para" style="position: relative; padding: 5.4vw clamp(20px, 3.4vw, 60px) 14vw"><img loading="lazy" decoding="async" width="2000" height="900" class="sp1" src="assets/img/pattern-petals.webp" alt="" style="position: absolute; right: 0; bottom: 0; width: 100%; height: auto; mix-blend-mode: multiply">
 <img loading="lazy" decoding="async" width="1100" height="220" class="dv" src="assets/img/divider.webp" alt="" style="position: relative; display: block; width: 24vw; height: auto; margin: 0 auto 3.6vw">

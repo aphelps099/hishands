@@ -16,6 +16,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 | `our-story.html` | Brandon and Lisa, the vision, what we believe |
 | `assets/site.css` | Fonts, paper colors, shared styles |
 | `assets/index.css`, `care.css`, `our-story.css` | Phone layout for each page |
+| `assets/motion.css`, `motion.js` | Line reveals and the moving river. Off when a visitor prefers reduced motion |
 | `assets/img/` | Artwork, stamps and logo |
 
 The Give buttons go to the ministry's Zeffy form. The "Ask" links open an email.
