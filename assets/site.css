@@ -1,0 +1,21 @@
+@font-face{font-family:Quadrant;src:url('fonts/quadrant-text-regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Hoves;font-weight:400;src:url('fonts/tt-hoves-regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Hoves;font-weight:600;src:url('fonts/tt-hoves-demi.woff2') format('woff2');font-display:swap}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#f4ebdb;color:#1d2b45}
+[id]{scroll-margin-top:0}
+.skip{position:absolute;left:-999px;top:0;z-index:9;background:#1d2b45;color:#fbf3e4;padding:14px 20px;font:600 18px Hoves,Helvetica,Arial,sans-serif}.skip:focus{left:0}
+a:focus-visible{outline:3px solid #dd7a22;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.g-cream{background:#f4ebdb url('img/paper-cream.jpg') 0 0/600px}
+.g-sky{background:#b9cdd6 url('img/paper-sky.jpg') 0 0/600px}
+.g-blush{background:#f2c3ac url('img/paper-blush.jpg') 0 0/600px}
+.g-straw{background:#eed28c url('img/paper-straw.jpg') 0 0/600px}
+.g-orange{background:#e0832b url('img/paper-orange.jpg') 0 0/600px}
+.g-navy{background:#1d2b45 url('img/paper-navy.jpg') 0 0/600px}
+.t-orange{background:url('img/t-orange.png') 0 0/2880px 110px repeat-x}
+.a{animation:boil .64s steps(1) infinite}.b{opacity:0;animation:boil .64s -.32s steps(1) infinite}
+@keyframes boil{0%{opacity:1}50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.a,.b{animation:none}}
+p{text-wrap:pretty}
+a{color:#1d2b45}a:hover{color:#8a3d06}

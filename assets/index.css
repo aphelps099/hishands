@@ -1,0 +1,16 @@
+/* phone layout for this page */
+@media (max-width:800px){
+.h1{font-size:18vw!important;line-height:.9!important;padding:38px 16px 0!important}.h1 br{display:none}
+.print{width:102vw!important;max-width:none;margin:26px 0 0 -1vw!important}
+.para{padding:46px 24px 84px!important}.sp1{width:215%!important;right:-50%!important}
+#care{padding:44px 0 60px!important;display:grid}
+.sheet,.caps{display:contents!important}
+#care .sheet img{width:calc(100% - 60px)!important;margin:0 auto;position:relative}
+.caps>div{padding:0 0 0 38px!important;margin:20px 0 48px;position:relative}.caps p{margin-top:8px!important}
+.s-body{order:1}.c-body{order:2}.s-mind{order:3}.c-mind{order:4}.s-spirit{order:5}.c-spirit{order:6;margin-bottom:0!important}
+.psalm{height:auto!important;min-height:0!important;padding:74px 14px 62vw!important}.psalm br{display:none}.psalm blockquote{text-wrap:balance}.psalm footer{margin-top:18px!important}
+.scene{width:236%!important;max-width:none;left:-68%!important}
+.dv{width:62vw!important}.eye{margin:12px 0 26px!important;order:0;width:100%}#care .star{order:0;margin:0 auto}
+.who{flex-direction:column;align-items:flex-start!important;gap:22px!important}
+.foot{padding:52px 20px 48px!important}
+}
