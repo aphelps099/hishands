@@ -8,9 +8,13 @@
 .pic{flex:none!important;width:76%;margin:0 auto}
 .txt>p{margin-top:18px!important}.cols{flex-direction:column;gap:24px!important;margin-top:28px!important}.txt>a{margin-top:20px!important}
 .mo{width:150vw!important;top:-60px!important;transform:none!important;opacity:.4!important}
-.gifts{padding:62px 18px 68px!important}.gifts .big{font-size:11.6vw!important;margin-top:22px!important}
+.gifts{padding:62px 18px 68px!important}
 .end{padding:70px 16px 76px!important}.end br{display:none}.end a{margin-top:30px!important}
 .dv{width:62vw!important;margin-bottom:36px!important}.gifts .star{margin-bottom:16px!important}
 }
 .in-page{padding:4.6vw clamp(20px,3.4vw,60px) 0}
 @media (max-width:800px){.in-page{padding:34px 16px 0;font-size:min(14.6vw,96px)}}
+/* the ten gifts: drawings straight on the navy */
+.ten{list-style:none;margin:2.4vw auto 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.2vw 0;max-width:86vw;font-size:clamp(20px,1.85vw,36px);line-height:1.05;letter-spacing:-.035em}
+.ten img{display:block;width:88%;height:auto;margin:0 auto -.1em}
+@media (max-width:800px){.ten{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0;max-width:420px;margin-top:20px;font-size:24px}.ten img{width:86%}}

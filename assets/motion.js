@@ -5,7 +5,7 @@
 
   /* ---------- type ---------- */
   const LINES = 'h1, h2, .psalm .verse, .para p, .mis, .sub';
-  const SOFT = 'h3, .txt p, .cols p, .cols blockquote, .caps p, .caps a, .txt > a, .eye, .end a, .star, .hs';
+  const SOFT = 'h3, .txt p, .cols p, .cols blockquote, .caps p, .caps a, .txt > a, .eye, .end a, .star, .hs, .ten li';
 
   // Wrap each word, see where the browser broke the lines, rebuild as lines.
   function splitLines(el) {
@@ -44,15 +44,6 @@
     addEventListener('resize', done, { once: true });
   }
 
-  function gifts(el) {
-    const parts = el.textContent.trim().match(/To be seen,|[^,]+?(?:,| and (?=played))|played with\./g);
-    if (!parts) { el.classList.add('in'); return; }
-    el.replaceChildren(...parts.flatMap((p, i) => {
-      const s = document.createElement('span'); s.className = 'gift'; s.style.setProperty('--i', i); s.textContent = p.trim(); return i ? [' ', s] : [s];
-    }));
-    el.classList.add('in');
-  }
-
   const verse = document.querySelector('.psalm blockquote');
   if (verse) {
     const v = document.createElement('span'); v.className = 'verse'; v.style.display = 'block';
@@ -61,11 +52,12 @@
   }
 
   function start() {
-    const act = new Map(), big = document.querySelector('.big');
+    const act = new Map();
     document.querySelectorAll(SOFT).forEach(e => { e.classList.add('soft'); act.set(e, () => e.classList.add('in')); });
     document.querySelectorAll('.psalm footer, .dv').forEach(e => act.set(e, () => e.classList.add('in')));
     document.querySelectorAll(LINES).forEach(e => act.set(e, () => rise(e, e.matches('.sub') ? .35 : 0)));
-    if (big) act.set(big, () => gifts(big));
+    // the ten gifts arrive one at a time, row by row
+    document.querySelectorAll('.ten li').forEach((e, i) => e.style.setProperty('--d', (innerWidth > 800 ? i % 5 * .14 + (i > 4) * .35 : i % 2 * .16) + 's'));
     // neighbours in a row follow each other
     document.querySelectorAll('.caps, .cols').forEach(r => [...r.children].forEach((c, i) => c.querySelectorAll('.soft').forEach((e, k) => e.style.setProperty('--d', i * .14 + k * .08 + 's'))));
     const io = new IntersectionObserver(es => {

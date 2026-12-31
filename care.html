@@ -11,11 +11,13 @@
 <meta property="og:image" content="assets/img/share.jpg?v=2">
 <meta name="theme-color" content="#f6efe2">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=0bb1f6">
-<link rel="stylesheet" href="assets/care.css?v=0bb1f6">
-<link rel="stylesheet" href="assets/motion.css?v=0bb1f6">
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion')</script>
-<script defer src="assets/motion.js?v=0bb1f6" onerror="document.documentElement.classList.remove('motion')"></script>
+<link rel="stylesheet" href="assets/site.css?v=b4342d">
+<link rel="stylesheet" href="assets/care.css?v=b4342d">
+<link rel="stylesheet" href="assets/motion.css?v=b4342d">
+<script>document.documentElement.classList.add('js')
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion')</script>
+<script defer src="assets/menu.js?v=b4342d" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="assets/motion.js?v=b4342d" onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +26,14 @@
 <header class="top">
 <a href="index.html" aria-label="His Hands, home"><img width="368" height="319" src="assets/img/logo.svg" alt=""><span class="slab">His Hands</span></a>
 <nav aria-label="Main"><a href="our-story.html">Our story</a><a href="care.html" aria-current="page">Care</a><a href="#visit">Contact</a><a class="g" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give</a></nav>
+<div class="phone"><a class="g slab" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give</a><button type="button" class="menu-open slab" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button></div>
 </header>
+<dialog id="menu" class="menu g-navy" aria-label="Menu">
+<div class="menu-art" aria-hidden="true"><img src="assets/img/petals-navy.webp" loading="lazy" width="1700" height="1700" alt=""></div>
+<div class="menu-top"><span class="slab">His Hands</span><button type="button" class="menu-close slab">Close</button></div>
+<nav class="slab" aria-label="Phone menu"><a href="index.html">Home</a><a href="our-story.html">Our story</a><a href="care.html" aria-current="page">Care</a><a href="#visit">Contact</a></nav>
+<div class="menu-end"><a class="menu-give" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give to His Hands</a><p><a href="mailto:hishandsinternational@gmail.com">hishandsinternational@gmail.com</a><br><a href="tel:+15302271354">1 (530) 227-1354</a></p></div>
+</dialog>
 <h1 class="h1 in-page">How we <br>care for you</h1>
 <p class="sub" style="margin: 1.6vw auto 0; padding: 0 clamp(20px, 3.4vw, 60px); text-align: center; font-weight: 300; font-size: clamp(26px, 2.5vw, 48px); line-height: 1.2; letter-spacing: -0.025em">Three gentle approaches, woven together.</p>
 <img fetchpriority="high" width="2400" height="890" class="print" src="assets/img/hills.webp" alt="Print of rolling hills, some carved in blue arcs and some in short gold and coral strokes, with unfinished edges" style="display: block; width: 88vw; height: auto; margin: 2.4vw auto 3vw; mix-blend-mode: multiply">
@@ -50,7 +59,18 @@
 <section class="g-navy gifts" style="position: relative; padding: 7.6vw clamp(20px, 3.4vw, 60px) 8.4vw; text-align: center; color: #fbf3e4">
 <img loading="lazy" decoding="async" width="360" height="360" class="star" src="assets/img/star.png" alt="" style="display: block; width: clamp(54px, 4.6vw, 86px); height: auto; margin: 0 auto 1.8vw">
 <h2 style="margin: 0; font-weight: 600; font-size: clamp(22px, 1.7vw, 31px); line-height: 1.3">The ten gifts of compassion</h2>
-<p class="big" style="margin: 2.6vw auto 0; max-width: 15.6em; font-family: Quadrant, Georgia, serif; font-weight: 400; font-size: 5.9vw; line-height: 1.02; letter-spacing: -0.052em; word-spacing: 0.06em; text-wrap: balance">To be seen, heard, accepted, taught, protected, provided for, valued, told you are enough, shown affection and played with.</p>
+<ol class="ten slab">
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-seen.webp" alt="">Seen</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-heard.webp" alt="">Heard</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-accepted.webp" alt="">Accepted</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-taught.webp" alt="">Taught</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-protected.webp" alt="">Protected</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-provided.webp" alt="">Provided for</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-valued.webp" alt="">Valued</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-enough.webp" alt="">Told you are enough</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-shown.webp" alt="">Shown affection</li>
+<li><img loading="lazy" decoding="async" width="480" height="454" src="assets/img/gift-played.webp" alt="">Played with</li>
+</ol>
 </section>
 <section class="g-sky care" id="spirit" style="position: relative; padding: 6.4vw clamp(20px, 3.4vw, 60px); overflow: hidden">
 <div class="row" style="display: flex; align-items: center; gap: 6.4vw">

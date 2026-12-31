@@ -51,3 +51,29 @@ a{color:#1d2b45}a:hover{color:#8a3d06}
 .petals{position:absolute;left:-23.6vw;top:calc(50% - 40vw);width:90vw;max-width:none;height:auto;-webkit-mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.28) 78%);mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.28) 78%)}
 @media (max-width:800px){.petals{width:176vw;left:-38vw;top:auto;bottom:-46vw;-webkit-mask-image:linear-gradient(transparent 6%,#000 34%);mask-image:linear-gradient(transparent 6%,#000 34%)}}
 .vis{overflow:clip!important}
+
+/* phone menu */
+.phone{display:none}.menu:not([open]){display:none}
+@media (max-width:700px){
+.js .top{flex-wrap:nowrap;gap:10px}.top>a span{white-space:nowrap}.js .top>nav{display:none}.js .phone{display:flex;align-items:center;gap:6px}
+.phone .g{background:#1d2b45;color:#fbf3e4;text-decoration:none;font-size:19px;letter-spacing:-.025em;line-height:1.2;padding:9px 17px 11px}
+.menu-open,.menu-close{appearance:none;border:0;background:none;margin:0 -12px 0 0;padding:11px 12px 13px;font-size:20px;line-height:1.2;letter-spacing:-.025em;color:inherit;cursor:pointer}
+}
+@media (max-width:350px){.phone .g{display:none}}
+html:has(.menu[open]){overflow:hidden}
+.menu{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:18px 20px max(34px,env(safe-area-inset-bottom));overflow:hidden auto;color:#fbf3e4;font-family:America,Helvetica,Arial,sans-serif}
+.menu[open]{display:flex;flex-direction:column}.menu::backdrop{background:#1b2942}
+.menu>*{position:relative}.menu a,.menu button{color:#fbf3e4}
+.menu .menu-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}.menu-art img{position:absolute;right:-58vw;bottom:-46vw;width:150vw;height:auto;max-width:none;opacity:.55}
+.menu-top{display:flex;align-items:center;justify-content:space-between;min-height:48px}.menu-top span{font-size:26px;letter-spacing:-.04em;line-height:1}
+.menu nav{display:flex;flex-direction:column;align-items:flex-start;margin:auto 0}
+.menu nav a{padding:9px 0;font-size:clamp(44px,14vw,62px);line-height:1;letter-spacing:-.055em;text-decoration:none}
+.menu nav a[aria-current]{color:#f0a25a}
+.menu-end p{margin:24px 0 0;font-size:18px;line-height:1.65}.menu-end p a{text-underline-offset:5px;text-decoration-thickness:1px}
+.menu-give{display:inline-block;background:#fbf3e4;color:#1d2b45!important;text-decoration:none;font-weight:600;font-size:19px;line-height:1.2;padding:17px 26px}
+.menu a:focus-visible,.menu button:focus-visible{outline-color:#f0a25a}
+@media (prefers-reduced-motion:no-preference){
+.menu[open]{animation:sheet .35s ease-out}.menu[open] nav a{animation:up .7s cubic-bezier(.16,1,.3,1) both}
+.menu nav a:nth-child(2){animation-delay:.05s}.menu nav a:nth-child(3){animation-delay:.1s}.menu nav a:nth-child(4){animation-delay:.15s}
+@keyframes sheet{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(22px)}}
+}

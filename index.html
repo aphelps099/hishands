@@ -13,11 +13,13 @@
 <link rel="preload" href="assets/img/hero-wide.webp" as="image" type="image/webp" media="(min-width: 801px)">
 <link rel="preload" href="assets/img/hero-phone.webp" as="image" type="image/webp" media="(max-width: 800px)">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=0bb1f6">
-<link rel="stylesheet" href="assets/index.css?v=0bb1f6">
-<link rel="stylesheet" href="assets/motion.css?v=0bb1f6">
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion')</script>
-<script defer src="assets/motion.js?v=0bb1f6" onerror="document.documentElement.classList.remove('motion')"></script>
+<link rel="stylesheet" href="assets/site.css?v=b4342d">
+<link rel="stylesheet" href="assets/index.css?v=b4342d">
+<link rel="stylesheet" href="assets/motion.css?v=b4342d">
+<script>document.documentElement.classList.add('js')
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion')</script>
+<script defer src="assets/menu.js?v=b4342d" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="assets/motion.js?v=b4342d" onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
 <a class="skip" href="#care">Skip to content</a>
@@ -26,7 +28,14 @@
 <header class="top">
 <a href="index.html" aria-label="His Hands, home"><img width="368" height="319" src="assets/img/logo.svg" alt=""><span class="slab">His Hands</span></a>
 <nav aria-label="Main"><a href="our-story.html">Our story</a><a href="care.html">Care</a><a href="#visit">Contact</a><a class="g" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give</a></nav>
+<div class="phone"><a class="g slab" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give</a><button type="button" class="menu-open slab" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button></div>
 </header>
+<dialog id="menu" class="menu g-navy" aria-label="Menu">
+<div class="menu-art" aria-hidden="true"><img src="assets/img/petals-navy.webp" loading="lazy" width="1700" height="1700" alt=""></div>
+<div class="menu-top"><span class="slab">His Hands</span><button type="button" class="menu-close slab">Close</button></div>
+<nav class="slab" aria-label="Phone menu"><a href="index.html" aria-current="page">Home</a><a href="our-story.html">Our story</a><a href="care.html">Care</a><a href="#visit">Contact</a></nav>
+<div class="menu-end"><a class="menu-give" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give to His Hands</a><p><a href="mailto:hishandsinternational@gmail.com">hishandsinternational@gmail.com</a><br><a href="tel:+15302271354">1 (530) 227-1354</a></p></div>
+</dialog>
 <h1 class="h1">Healing for the <br>whole person</h1>
 <picture><source media="(max-width: 800px)" srcset="assets/img/hero-phone.webp" width="1170" height="1891"><img fetchpriority="high" width="2200" height="1524" class="print" src="assets/img/hero-wide.webp" data-water="assets/img/hero-wide-water.png" data-hz=".587" data-water-phone="assets/img/hero-phone-water.png" data-hz-phone=".623" alt="Woodcut and watercolor print of a woman sitting on a granite boulder beside a calm river at first light, looking toward low hills and an orange sun"></picture>
 </section>

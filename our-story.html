@@ -11,11 +11,13 @@
 <meta property="og:image" content="assets/img/share.jpg?v=2">
 <meta name="theme-color" content="#f6efe2">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=0bb1f6">
-<link rel="stylesheet" href="assets/our-story.css?v=0bb1f6">
-<link rel="stylesheet" href="assets/motion.css?v=0bb1f6">
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion')</script>
-<script defer src="assets/motion.js?v=0bb1f6" onerror="document.documentElement.classList.remove('motion')"></script>
+<link rel="stylesheet" href="assets/site.css?v=b4342d">
+<link rel="stylesheet" href="assets/our-story.css?v=b4342d">
+<link rel="stylesheet" href="assets/motion.css?v=b4342d">
+<script>document.documentElement.classList.add('js')
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion')</script>
+<script defer src="assets/menu.js?v=b4342d" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="assets/motion.js?v=b4342d" onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +26,14 @@
 <header class="top">
 <a href="index.html" aria-label="His Hands, home"><img width="368" height="319" src="assets/img/logo.svg" alt=""><span class="slab">His Hands</span></a>
 <nav aria-label="Main"><a href="our-story.html" aria-current="page">Our story</a><a href="care.html">Care</a><a href="#visit">Contact</a><a class="g" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give</a></nav>
+<div class="phone"><a class="g slab" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give</a><button type="button" class="menu-open slab" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button></div>
 </header>
+<dialog id="menu" class="menu g-navy" aria-label="Menu">
+<div class="menu-art" aria-hidden="true"><img src="assets/img/petals-navy.webp" loading="lazy" width="1700" height="1700" alt=""></div>
+<div class="menu-top"><span class="slab">His Hands</span><button type="button" class="menu-close slab">Close</button></div>
+<nav class="slab" aria-label="Phone menu"><a href="index.html">Home</a><a href="our-story.html" aria-current="page">Our story</a><a href="care.html">Care</a><a href="#visit">Contact</a></nav>
+<div class="menu-end"><a class="menu-give" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give to His Hands</a><p><a href="mailto:hishandsinternational@gmail.com">hishandsinternational@gmail.com</a><br><a href="tel:+15302271354">1 (530) 227-1354</a></p></div>
+</dialog>
 <h1 class="h1 in-page">Our story <br>and mission</h1>
 <img fetchpriority="high" width="2400" height="1160" class="print" src="assets/img/founders-print.webp" alt="Print of Brandon kissing Lisa on the temple as she laughs, hands clasped, with carved blue and gold hills beside them" style="display: block; width: 88vw; height: auto; margin: 3vw auto 0; mix-blend-mode: normal">
 <img loading="lazy" decoding="async" width="1100" height="220" class="dv" src="assets/img/divider.webp" alt="" style="position: relative; display: block; width: 24vw; height: auto; margin: 3.4vw auto 0">
