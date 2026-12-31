@@ -16,3 +16,33 @@
 }
 .in-page{padding:4.6vw clamp(20px,3.4vw,60px) 0}
 @media (max-width:800px){.in-page{padding:34px 16px 0;font-size:min(14.6vw,96px)}}
+
+/* Story print, mission and belief typography */
+.mis{font:400 clamp(25px,2.35vw,44px)/1.35 Quadrant,Georgia,serif!important;letter-spacing:-.022em!important;max-width:30em!important}
+.bel .cols p{font-weight:300;font-size:clamp(18px,1.28vw,23px)!important;line-height:1.5!important}
+.bel blockquote{font-size:clamp(21px,1.55vw,29px)!important;line-height:1.32!important}
+.bel blockquote footer{font-size:clamp(16px,1.1vw,20px)!important;font-weight:400!important}
+#top .story-print{position:relative;isolation:isolate;box-sizing:border-box;width:90%;margin:clamp(20px,3vw,50px) auto 0;padding:8px 0;background:var(--story-paper)}
+#top .story-print .print{display:block;width:100%!important;height:auto!important;max-width:100%!important;margin:0!important;mix-blend-mode:multiply!important}
+#top .story-print::before,#top .story-print::after{content:"";display:block;position:absolute;height:1px;left:2%;right:2%;background:linear-gradient(90deg,transparent,#294b60 9%,#294b60 43%,transparent 43%,transparent 46%,#aa5b37 46%,#aa5b37 54%,transparent 54%,transparent 57%,#294b60 57%,#294b60 91%,transparent);opacity:.73}
+#top .story-print::before{top:0}#top .story-print::after{bottom:0}
+@media(max-width:800px){#top .story-print{width:96%;margin:24px auto 36px}}
+
+:root {
+  --story-paper: #f6efe2 url('img/stock-cream.webp') 0 0 / 750px;
+}
+
+/* Composite only the printed ink onto the cream paper at both transitions. */
+.band.clay, .foot .rule {
+  isolation: isolate;
+  background: var(--story-paper);
+  mix-blend-mode: normal;
+}
+.band.clay > div, .foot .rule::before {
+  display: block;
+  height: clamp(38px, 4.2vw, 64px);
+  background: url('img/story-pottery.png') center / 174px auto repeat-x;
+  mix-blend-mode: multiply;
+}
+.foot .rule { height: auto; }
+.foot .rule::before { content: ""; height: 32px; background-size: 132px auto; }
