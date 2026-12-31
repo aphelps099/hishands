@@ -3,19 +3,16 @@
 @font-face{font-family:America;font-weight:400;src:url('fonts/gt-america-regular.woff2') format('woff2');font-display:swap}
 @font-face{font-family:America;font-weight:600;src:url('fonts/gt-america-medium.woff2') format('woff2');font-display:swap}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#f4ebdb;color:#1d2b45}
+body{margin:0;background:#f6efe2;color:#1d2b45}
 [id]{scroll-margin-top:0}
 .skip{position:absolute;left:-999px;top:0;z-index:9;background:#1d2b45;color:#fbf3e4;padding:14px 20px;font:600 18px America,Helvetica,Arial,sans-serif}.skip:focus{left:0}
 a:focus-visible{outline:3px solid #dd7a22;outline-offset:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.g-cream{background:#f4ebdb url('img/paper-cream.jpg') 0 0/600px}
-.g-sky{background:#b9cdd6 url('img/paper-sky.jpg') 0 0/600px}
-.g-blush{background:#f2c3ac url('img/paper-blush.jpg') 0 0/600px}
-.g-straw{background:#eed28c url('img/paper-straw.jpg') 0 0/600px}
-.g-orange{background:#e0832b url('img/paper-orange.jpg') 0 0/600px}
-.g-navy{background:#1d2b45 url('img/paper-navy.jpg') 0 0/600px}
-.g-plate{background:#d9772f url('img/clay-plate.webp') center bottom/cover}
-.t-orange{background:url('img/t-orange.png') 0 0/2880px 110px repeat-x}
+.g-cream{background:#f6efe2 url('img/stock-cream.webp') 0 0/750px}
+.g-sky{background:#bccfd8 url('img/stock-sky.webp') 0 0/750px}
+.g-blush{background:#f2c9b5 url('img/stock-blush.webp') 0 0/750px}
+.g-navy{background:#1b2942 url('img/stock-navy.webp') 0 0/750px}
+.g-plate{background:#cb7d50 url('img/copper.webp') center bottom/cover}
 .a{animation:boil .64s steps(1) infinite}.b{opacity:0;animation:boil .64s -.32s steps(1) infinite}
 @keyframes boil{0%{opacity:1}50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.a,.b{animation:none}}
@@ -34,10 +31,10 @@ a{color:#1d2b45}a:hover{color:#8a3d06}
 /* borders: printed straight onto the ground they sit on */
 .band{position:relative}.band>div{background-position:center;background-repeat:repeat-x;background-size:auto 100%}
 .brush>div{height:clamp(84px,9.2vw,186px);background-image:url('img/border-brush.webp');mix-blend-mode:multiply}
-.clay{background:#f4ebdb}.clay>div{height:clamp(104px,11.8vw,236px);background-image:url('img/border-clay.webp')}
+.clay{background:#f6efe2}.clay>div{height:clamp(104px,11.8vw,236px);background-image:url('img/border-clay.webp')}
 
 /* footer: one column, then two, then four. Names, email and verse never break mid-phrase */
-.g-stone{background:#f4ebdb url('img/clay-stone.jpg') 0 0/640px}
+.g-stone{background:#f6efe2 url('img/stock-cream.webp') 0 0/750px}
 .foot{position:relative;padding:clamp(10px,1vw,20px) 0 clamp(48px,4.4vw,84px);font-size:clamp(18px,1.25vw,23px);line-height:1.5}
 .rule{height:clamp(18px,1.6vw,32px);background:url('img/brush-line.webp') center/auto 100% repeat-x;mix-blend-mode:multiply}
 .frow{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:clamp(36px,3.4vw,68px) clamp(20px,3.4vw,60px) 0}
@@ -50,3 +47,7 @@ a{color:#1d2b45}a:hover{color:#8a3d06}
 .give{display:inline-block;background:#1d2b45;color:#fbf3e4;text-decoration:none;white-space:nowrap;line-height:1.2;font-size:clamp(18px,1.3vw,24px);padding:16px 26px}.give:hover{background:#8a3d06;color:#fbf3e4}
 @media (min-width:740px){.frow{grid-template-columns:auto minmax(0,1fr) max-content;gap:44px clamp(26px,3.4vw,56px)}.fl{grid-row:1/3}.fp{grid-area:2/2}.fg{grid-area:2/3;align-self:start;margin:0}.home .fg{grid-area:2/2}}
 @media (min-width:1360px){.frow{grid-template-columns:auto minmax(max-content,1.2fr) minmax(max-content,1fr) minmax(max-content,1fr) auto;gap:clamp(26px,2.6vw,60px)}.fl,.fp,.fg,.home .fg{grid-area:auto}.fg{flex-direction:column;align-items:flex-end}.home .frow{grid-template-columns:auto minmax(max-content,1.2fr) minmax(max-content,2fr) auto}}
+/* the great rosette, fanned out behind Brandon and Lisa and fading before the text */
+.petals{position:absolute;left:-23.6vw;top:calc(50% - 40vw);width:90vw;max-width:none;height:auto;-webkit-mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.28) 78%);mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.28) 78%)}
+@media (max-width:800px){.petals{width:176vw;left:-38vw;top:auto;bottom:-46vw;-webkit-mask-image:linear-gradient(transparent 6%,#000 34%);mask-image:linear-gradient(transparent 6%,#000 34%)}}
+.vis{overflow:clip!important}
