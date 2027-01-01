@@ -19,11 +19,6 @@
 .ten img{display:block;width:88%;height:auto;margin:0 auto -.1em}
 @media (max-width:800px){.ten{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0;max-width:420px;margin-top:20px;font-size:24px}.ten img{width:86%}}
 
-/* The complete hills print stays inside the page on phones. */
-@media (max-width: 800px) {
-  #top img.print { width: 100% !important; height: auto; margin-inline: 0 !important; }
-}
-
 .pic img { display: block; width: 100%; height: auto; }
 .print-caption {
   display: block;
@@ -53,3 +48,26 @@
 }
 .care-border-end { margin-bottom: 0; }
 .care-border-end::before { height: 32px; background-size: 132px auto; }
+
+#top .h1{margin:0;padding:clamp(32px,4.3vw,68px) clamp(20px,3.4vw,60px) 0;text-align:left;font-size:clamp(40px,5.3vw,84px);line-height:1.03;text-wrap:balance}
+#top .sub{margin:12px 0 0!important;padding:0 clamp(20px,3.4vw,60px) clamp(30px,3.6vw,56px)!important;text-align:left!important;font-size:clamp(20px,1.7vw,28px)!important;line-height:1.35!important}
+#main .care{padding-block:clamp(32px,4vw,66px)!important}
+.care .pic{flex-basis:clamp(250px,27vw,420px)!important}
+.care .print-caption{text-align:left;font-size:clamp(19px,1.5vw,25px)}
+.care .txt h2{font-size:clamp(40px,4.65vw,78px)!important}
+.care .cols{margin-top:clamp(20px,2vw,36px)!important}
+#main .gifts{padding-block:clamp(38px,4vw,68px)!important}
+@media(max-width:800px){.care .pic{flex-basis:auto!important;width:min(68%,300px);margin-inline:0}.care .row{gap:22px!important}}
+
+
+#body .pic,#spirit .pic{position:relative;align-self:center}
+#body .pic .print-caption,#spirit .pic .print-caption{
+ position:absolute;bottom:3.5%;left:0;right:0;margin:0;text-align:center;
+ font-family:Quadrant,Georgia,serif;font-weight:400;
+ font-size:clamp(16px,1.65vw,25px);line-height:1.05;color:#1d2b45;
+ pointer-events:none
+}
+@media(max-width:800px){#body .pic,#spirit .pic{align-self:flex-start}}
+
+
+#mind .print-caption { margin-top: 6px; text-align: center; }
