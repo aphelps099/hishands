@@ -18,3 +18,38 @@
 .ten{list-style:none;margin:2.4vw auto 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.2vw 0;max-width:86vw;font-size:clamp(20px,1.85vw,36px);line-height:1.05;letter-spacing:-.035em}
 .ten img{display:block;width:88%;height:auto;margin:0 auto -.1em}
 @media (max-width:800px){.ten{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0;max-width:420px;margin-top:20px;font-size:24px}.ten img{width:86%}}
+
+/* The complete hills print stays inside the page on phones. */
+@media (max-width: 800px) {
+  #top img.print { width: 100% !important; height: auto; margin-inline: 0 !important; }
+}
+
+.pic img { display: block; width: 100%; height: auto; }
+.print-caption {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font: 400 clamp(22px, 2vw, 32px)/1.2 Quadrant, Georgia, serif;
+}
+
+#mind { background: #eadbc0; }
+#mind .pic img {
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent),
+              linear-gradient(to bottom, transparent, black 2.5%, black 97.5%, transparent);
+  mask-composite: intersect;
+}
+
+.care-border {
+  isolation: isolate;
+  margin-bottom: clamp(24px, 4vw, 60px);
+  background: #f6efe2 url('img/stock-cream.webp') 0 0 / 750px;
+}
+.care-border::before {
+  content: "";
+  display: block;
+  height: clamp(38px, 4.2vw, 64px);
+  background: url('img/story-pottery.png') center / 174px auto repeat-x;
+  mix-blend-mode: multiply;
+}
+.care-border-end { margin-bottom: 0; }
+.care-border-end::before { height: 32px; background-size: 132px auto; }
