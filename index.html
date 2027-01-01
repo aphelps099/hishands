@@ -157,15 +157,7 @@ html:has(.menu[open]){overflow:hidden}
   color: #1d2b45;
   border-bottom: 0;
 }
-#his-hands-preview .top::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  inset-inline: 0;
-  height: clamp(24px, 3vw, 54px);
-  background: linear-gradient(to bottom, #f6efe2 0%, rgba(246,239,226,.83) 22%, rgba(246,239,226,.38) 57%, rgba(246,239,226,0) 100%);
-  pointer-events: none;
-}
+
 #his-hands-preview .top {
   padding-block: clamp(12px,1.1vw,21px);
 }
@@ -280,6 +272,48 @@ html:has(.menu[open]){overflow:hidden}
   line-height: 1.35;
   text-decoration-thickness: 1px !important;
 }
+
+/* Place the heading and mission in the open sky, above the river. */
+#his-hands-preview .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: #efe8d7 url('assets/img/home-sky-paper.webp') center top / 190px 150px;
+}
+#his-hands-preview .hero .top { grid-area: 1 / 1; background: #fbf3e4; color: #1d2b45; border: 0; }
+#his-hands-preview .hero .top a.g { background: #1d2b45; color: #fbf3e4; }
+#his-hands-preview .hero .top a.g:hover { text-decoration: underline; text-underline-offset: .18em; }
+#his-hands-preview .hero .top :focus-visible { outline: 2px solid #1d2b45; outline-offset: 3px; }
+#his-hands-preview .hero picture { grid-area: 2 / 1; align-self: end; }
+#his-hands-preview .hero-copy {
+  grid-area: 2 / 1;
+  align-self: start;
+  z-index: 1;
+  text-align: center;
+  width: min(63%, 1100px);
+  margin: auto auto 0;
+  padding: clamp(15px, 3.4vw, 68px) 0 20.5vw;
+}
+#his-hands-preview .hero-copy .h1 {
+  margin: 0; padding: 0; font-size: clamp(27px, 5.1vw, 95px);
+  line-height: .99; letter-spacing: -.045em;
+}
+#his-hands-preview .hero-copy .para { padding: 0; margin: clamp(12px, 1.3vw, 24px) 0 0; }
+#his-hands-preview .hero-copy .para p {
+  max-width: 40em; margin: 0 auto; color: #1d2b45;
+  font-size: clamp(17px, 1.62vw, 30px); line-height: 1.35; text-wrap: balance;
+}
+@media (max-width: 700px) {
+  #his-hands-preview .hero-copy { width: 78%; padding: 24px 0 20.5vw; }
+  #his-hands-preview .hero picture { mask-image: linear-gradient(to bottom, transparent, black 24%); }
+  #his-hands-preview .hero-copy .para p { font-size: clamp(16px, 3vw, 20px); }
+}
+@media (max-width: 350px) {
+  #his-hands-preview .top { padding-inline: 14px; }
+  #his-hands-preview .top > a { gap: 7px; }
+  #his-hands-preview .top > a img { width: 37px; }
+  #his-hands-preview .top > a span { font-size: 23px; }
+  #his-hands-preview .top .phone a.g { display: inline-block; padding: 8px 10px; }
+}
 </style>
 <div id="his-hands-preview">
 
@@ -291,18 +325,19 @@ html:has(.menu[open]){overflow:hidden}
 <nav aria-label="Main"><a href="our-story.html">Our story</a><a href="care.html">Care</a><a href="#visit">Contact</a><a class="g" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give</a></nav>
 <div class="phone"><a class="g slab" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give</a><button type="button" class="menu-open slab" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button></div>
 </header>
-<div class="g-cream paper-extension" aria-hidden="true"></div>
 <dialog id="menu" class="menu g-navy" aria-label="Menu">
 <div class="menu-art" aria-hidden="true"><img src="assets/img/petals-navy.webp" loading="lazy" width="1700" height="1700" alt=""></div>
 <div class="menu-top"><span class="slab">His Hands</span><button type="button" class="menu-close slab">Close</button></div>
 <nav class="slab" aria-label="Phone menu"><a href="index.html" aria-current="page">Home</a><a href="our-story.html">Our story</a><a href="care.html">Care</a><a href="#visit">Contact</a></nav>
 <div class="menu-end"><a class="menu-give" href="https://www.zeffy.com/en-US/donation-form/donate-to-invest-in-holy-spirit-led-holistic-healing" rel="noopener">Give to His Hands</a><p><a href="mailto:hishandsinternational@gmail.com">hishandsinternational@gmail.com</a><br><a href="tel:+15302271354">1 (530) 227-1354</a></p></div>
 </dialog>
+<div class="hero-copy">
 <h1 class="h1">Healing for the <br>whole person</h1>
-<picture><img fetchpriority="high" width="1536" height="768" class="print" src="assets/img/home-calm-river.webp" data-water="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMzg0IDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJtIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwMCIvPjxzdG9wIG9mZnNldD0iLjIzIiBzdG9wLWNvbG9yPSIjYWFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTAgMGgzODR2MTkySDB6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQ2IDE1NyBMMzM3IDE1NyBMMzM1IDE3MCBMMzEwIDE5MSBINzAgTDYwIDE3N1oiLz48L3N2Zz4=" data-water-phone="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMzg0IDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJtIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwMCIvPjxzdG9wIG9mZnNldD0iLjIzIiBzdG9wLWNvbG9yPSIjYWFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTAgMGgzODR2MTkySDB6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQ2IDE1NyBMMzM3IDE1NyBMMzM1IDE3MCBMMzEwIDE5MSBINzAgTDYwIDE3N1oiLz48L3N2Zz4=" data-hz=".81" data-hz-phone=".81" alt="Woodcut print of a still river, distant blue hills and a coral sunrise framed by botanical branches"></picture>
-</section>
 <section class="para">
 <p>We serve as His hands, offering gentle, Christ-centered care that brings restoration and hope. Body, mind and spirit are woven together, and heal together. No one is meant to be fixed, because no one is broken.</p>
+</section>
+</div>
+<picture><img fetchpriority="high" width="1536" height="768" class="print" src="assets/img/home-calm-river.webp" data-water="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMzg0IDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJtIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwMCIvPjxzdG9wIG9mZnNldD0iLjIzIiBzdG9wLWNvbG9yPSIjYWFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTAgMGgzODR2MTkySDB6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQ2IDE1NyBMMzM3IDE1NyBMMzM1IDE3MCBMMzEwIDE5MSBINzAgTDYwIDE3N1oiLz48L3N2Zz4=" data-water-phone="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMzg0IDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJtIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwMCIvPjxzdG9wIG9mZnNldD0iLjIzIiBzdG9wLWNvbG9yPSIjYWFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTAgMGgzODR2MTkySDB6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQ2IDE1NyBMMzM3IDE1NyBMMzM1IDE3MCBMMzEwIDE5MSBINzAgTDYwIDE3N1oiLz48L3N2Zz4=" data-hz=".81" data-hz-phone=".81" alt="Woodcut print of a still river, distant blue hills and a coral sunrise framed by botanical branches"></picture>
 </section>
 <main class="g-sky" id="care" style="position: relative; padding: 5.4vw 0 2.6vw">
 <img loading="lazy" decoding="async" width="360" height="360" class="star" src="assets/img/star.png" alt="" style="position: relative; display: block; width: clamp(54px, 4.6vw, 86px); height: auto; margin: 0 auto"><p class="eye" style="position: relative; margin: 1vw 0 3.4vw; text-align: center; font-weight: 600; font-size: clamp(21px, 1.6vw, 29px); line-height: 1.3">Three paths to wholeness</p>
